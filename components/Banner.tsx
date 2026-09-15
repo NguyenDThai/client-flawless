@@ -10,6 +10,7 @@ import {
   buttonVariants,
   lineVariants,
 } from "@/animations/bannerAnimations";
+import Link from "next/link";
 
 const Banner = () => {
   return (
@@ -72,29 +73,31 @@ const Banner = () => {
         </motion.h1>
 
         {/* Shop Now Button */}
-        <motion.button
-          variants={buttonVariants}
-          whileHover="hover"
-          whileTap="tap"
-          className="relative px-8 py-4 bg-white text-blue-500 font-semibold text-lg rounded-md hover:bg-blue-600 hover:text-white cursor-pointer transition-all duration-300 transform hover:scale-105 shadow-2xl overflow-hidden group"
-        >
-          <motion.span
-            initial={{ x: 0 }}
-            whileHover={{ x: 5 }}
-            transition={{ type: "spring", stiffness: 300 }}
-            className="relative z-10 inline-block"
+        <Link href="/shop">
+          <motion.button
+            variants={buttonVariants}
+            whileHover="hover"
+            whileTap="tap"
+            className="relative px-8 py-4 bg-white text-blue-500 font-semibold text-lg rounded-md hover:bg-blue-600 hover:text-white cursor-pointer transition-all duration-300 transform hover:scale-105 shadow-2xl overflow-hidden group"
           >
-            SHOP NOW
-          </motion.span>
+            <motion.span
+              initial={{ x: 0 }}
+              whileHover={{ x: 5 }}
+              transition={{ type: "spring", stiffness: 300 }}
+              className="relative z-10 inline-block"
+            >
+              Mua Ngay
+            </motion.span>
 
-          {/* Ripple effect on hover */}
-          <motion.span
-            initial={{ scale: 0, opacity: 0.5 }}
-            whileHover={{ scale: 2, opacity: 0 }}
-            transition={{ duration: 0.5 }}
-            className="absolute inset-0 bg-white/20 rounded-md"
-          />
-        </motion.button>
+            {/* Ripple effect on hover */}
+            <motion.span
+              initial={{ scale: 0, opacity: 0.5 }}
+              whileHover={{ scale: 2, opacity: 0 }}
+              transition={{ duration: 0.5 }}
+              className="absolute inset-0 bg-white/20 rounded-md"
+            />
+          </motion.button>
+        </Link>
       </motion.div>
     </motion.div>
   );

@@ -48,8 +48,8 @@ const CustomerSay = () => {
       whileInView="visible"
       viewport={{
         once: true,
-        amount: 0.9,
-        margin: "-50px",
+        amount: 0.15,
+        margin: "0px",
       }}
       className="bg-[#e7f6ff] overflow-hidden"
     >

@@ -1,4 +1,4 @@
-/* eslint-disable react/no-unescaped-entities */
+ 
 "use client";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -65,7 +65,7 @@ const IntroSection = () => {
             {/* Title */}
             <motion.div variants={titleVariants} className="mb-5">
               <h2 className="leading-tight md:leading-14 text-3xl md:text-[40px] font-light">
-                Glow Naturally with{" "}
+                Tỏa sáng tự nhiên với{" "}
                 <motion.span
                   initial={{ opacity: 0, scale: 0.8 }}
                   whileInView={{ opacity: 1, scale: 1 }}
@@ -80,13 +80,14 @@ const IntroSection = () => {
             {/* Description */}
             <motion.div variants={descriptionVariants} className="mb-6">
               <p className="text-[#364151] leading-relaxed">
-                Say hello to radiant, healthy skin with Flawless – your go-to
-                skincare solution crafted to nourish, protect, and enhance your
-                natural beauty. Made with gentle, effective ingredients,
-                Flawless is designed for all skin types and concerns, helping
-                you achieve clear, smooth, and glowing skin every day. Whether
-                you're battling blemishes, dryness, or dullness, Flawless brings
-                balance and confidence back to your skincare routine.
+                Hãy chào đón làn da rạng rỡ, khỏe mạnh với Flawless - giải pháp
+                chăm sóc da phù hợp của bạn được tạo ra để nuôi dưỡng, bảo vệ và
+                nâng cao vẻ đẹp tự nhiên của bạn. Được làm bằng các thành phần
+                nhẹ nhàng, hiệu quả, Flawless được thiết kế dành cho mọi loại da
+                và mọi mối quan tâm, giúp bạn có được làn da trong trẻo, mịn
+                màng và tươi sáng mỗi ngày. Cho dù bạn đang chiến đấu với nhược
+                điểm, khô hay xỉn màu, Flawless mang lại sự cân bằng và tự tin
+                cho thói quen chăm sóc da của bạn.
               </p>
             </motion.div>
 
@@ -103,7 +104,7 @@ const IntroSection = () => {
                 transition={{ type: "spring", stiffness: 300 }}
                 className="relative z-10 inline-block"
               >
-                Read more
+                Đọc thêm
               </motion.span>
 
               {/* Ripple effect on hover */}

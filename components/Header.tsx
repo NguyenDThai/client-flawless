@@ -37,25 +37,25 @@ const Header = ({ variant = "transparent" }: HeaderProp) => {
               href="/"
               className={`${isLight ? "text-blue-500 hover:text-black" : "text-white hover:text-gray-200"} transition-all duration-300`}
             >
-              HOME
+              TRANG CHỦ
             </Link>
             <Link
               href="/shop"
               className={`${isLight ? "text-blue-500 hover:text-black" : "text-white hover:text-gray-200"}`}
             >
-              SHOP
+              SẢN PHẨM
             </Link>
             <Link
               href="/about"
               className={`${isLight ? "text-blue-500 hover:text-black" : "text-white hover:text-gray-200"}`}
             >
-              ABOUT
+              VỀ CHÚNG TÔI
             </Link>
             <Link
               href="/contact"
               className={`${isLight ? "text-blue-500 hover:text-black" : "text-white hover:text-gray-200"}`}
             >
-              CONTACT
+              LIÊN HỆ
             </Link>
           </nav>
 
@@ -87,28 +87,28 @@ const Header = ({ variant = "transparent" }: HeaderProp) => {
                 className="text-white hover:text-gray-200 font-medium text-lg py-3 px-4 hover:bg-white/10 rounded-lg transition-colors duration-200"
                 onClick={() => setIsMenuOpen(false)}
               >
-                HOME
+                Trang Chủ
               </a>
               <a
                 href="#"
                 className="text-white hover:text-gray-200 font-medium text-lg py-3 px-4 hover:bg-white/10 rounded-lg transition-colors duration-200"
                 onClick={() => setIsMenuOpen(false)}
               >
-                SHOP
+                Sản Phẩm
               </a>
               <a
                 href="#"
                 className="text-white hover:text-gray-200 font-medium text-lg py-3 px-4 hover:bg-white/10 rounded-lg transition-colors duration-200"
                 onClick={() => setIsMenuOpen(false)}
               >
-                ABOUT
+                Về chúng tôi
               </a>
               <a
                 href="#"
                 className="text-white hover:text-gray-200 font-medium text-lg py-3 px-4 hover:bg-white/10 rounded-lg transition-colors duration-200"
                 onClick={() => setIsMenuOpen(false)}
               >
-                CONTACT
+                Liên hệ
               </a>
               <div className="pt-4 mt-2 border-t border-white/20">
                 <div className="px-4">

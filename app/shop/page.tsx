@@ -160,17 +160,14 @@ const ProductsPage = () => {
               <div className="bg-white py-[85px] px-[100px]">
                 <div className="flex items-center justify-between mb-10">
                   <p>
-                    Showing {startIndex + 1}-{" "}
-                    {Math.min(endIndex, filteredProducts.length)} of{" "}
-                    {filteredProducts.length} result
+                    Hiển thị {startIndex + 1}-
+                    {Math.min(endIndex, filteredProducts.length)} của{" "}
+                    {filteredProducts.length} kết quả
                   </p>
-                  <select name="" className="p-2">
-                    <option value="">Default sorting</option>
-                    <option value="">Sort by popularity</option>
-                    <option value="">Sort by average rating</option>
-                    <option value="">Sort by latest</option>
-                    <option value="">Sort by price: low to high</option>
-                    <option value="">Sort by price: high to low</option>
+                  <select name="" className="p-2 outline-none">
+                    <option value="">Mặc định</option>
+                    <option value="">Từ giá: Thấp đến cao</option>
+                    <option value="">Từ giá: Cao đến thấp</option>
                   </select>
                 </div>
                 <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-5">

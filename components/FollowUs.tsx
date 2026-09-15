@@ -45,8 +45,8 @@ const FollowUs = () => {
       whileInView="visible"
       viewport={{
         once: true,
-        amount: 0.5,
-        margin: "-50px",
+        amount: 0.15,
+        margin: "0px",
       }}
       className="container mx-auto px-[40px] py-[120px] overflow-hidden"
     >
@@ -91,7 +91,7 @@ const FollowUs = () => {
                   alt={`Skincare product ${img.id}`}
                   width={400}
                   height={400}
-                  className="object-center pr-10 pb-10 transition-all duration-300"
+                  className="object-center md:pr-10 pb-10 transition-all duration-300"
                 />
               </motion.div>
             ))}

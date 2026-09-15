@@ -140,7 +140,7 @@ const CheckoutPage = () => {
                       <div className="border border-[#dddddd] my-3.5"></div>
                     </div>
 
-                    <button
+                    {/* <button
                       type="button"
                       onClick={(e) => {
                         e.preventDefault();
@@ -149,7 +149,7 @@ const CheckoutPage = () => {
                       className="w-full py-3 px-6 my-2 border cursor-pointer"
                     >
                       Xem các mã giảm giá có sẵn
-                    </button>
+                    </button> */}
 
                     <div className="border border-black"></div>
                     <div className="py-4 px-5 bg-[#f7f6f7] mb-8">
@@ -180,12 +180,12 @@ const CheckoutPage = () => {
         </div>
       </div>
 
-      {showAllDiscount && (
+      {/* {showAllDiscount && (
         <ShowAllDiscountInCheckout
           showAllDiscount={showAllDiscount}
           setShowAllDiscount={setShowAllDiscount}
         />
-      )}
+      )} */}
     </>
   );
 };
