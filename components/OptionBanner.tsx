@@ -41,14 +41,14 @@ const OptionBanner = () => {
                 variants={titleVariants}
                 className="text-center text-xl mb-3.5"
               >
-                All Skin Types
+                Mọi loại da
               </motion.h5>
               <motion.p
                 variants={descriptionVariants}
                 className="text-center text-[#364151]"
               >
-                Its gentle yet effective formula works in harmony with all skin
-                types.
+                Công thức nhẹ nhàng nhưng hiệu quả của nó hoạt động hài hòa với
+                mọi loại da.
               </motion.p>
             </div>
           </motion.div>
@@ -67,13 +67,13 @@ const OptionBanner = () => {
                 variants={titleVariants}
                 className="text-center text-xl mb-3.5"
               >
-                Natural Ingredients
+                Thành phần tự nhiên
               </motion.h5>
               <motion.p
                 variants={descriptionVariants}
                 className="text-center text-[#364151]"
               >
-                Made with natural ingredients safe for all skin types.
+                Được làm từ các thành phần tự nhiên an toàn cho mọi loại da.
               </motion.p>
             </div>
           </motion.div>
@@ -92,13 +92,14 @@ const OptionBanner = () => {
                 variants={titleVariants}
                 className="text-center text-xl mb-3.5"
               >
-                Cruelty Free
+                Chăm sóc tự nhiên
               </motion.h5>
               <motion.p
                 variants={descriptionVariants}
                 className="text-center text-[#364151]"
               >
-                Never tested on animals. Proudly cruelty-free skincare.
+                Bắt nguồn từ thiên nhiên, Flawless mang đến sự chăm sóc tự
+                nhiên, sạch sẽ giúp phục hồi vẻ đẹp của bạn
               </motion.p>
             </div>
           </motion.div>

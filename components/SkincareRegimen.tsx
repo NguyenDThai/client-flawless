@@ -43,15 +43,15 @@ const SkincareBanner = () => {
             variants={titleVariants}
             className="mb-5 text-center text-white text-3xl md:text-4xl leading-tight md:leading-12 font-light"
           >
-            Flawless Skincare Regimen
+            Chế độ chăm sóc da hoàn hảo
           </motion.h2>
 
           <motion.p
             variants={descriptionVariants}
             className="text-sm text-center mb-5 text-white max-w-2xl"
           >
-            Glowing skin starts with the right steps. Watch how Flawless fits
-            into your daily routine.
+            Làn da sáng bắt đầu bằng những bước đi đúng đắn. Xem cách Flawless
+            phù hợp với thói quen hàng ngày của bạn.
           </motion.p>
 
           <motion.button
@@ -65,7 +65,7 @@ const SkincareBanner = () => {
               whileHover={{ x: 3 }}
               transition={{ type: "spring", stiffness: 300 }}
             >
-              Watch The Video
+              Xem video
             </motion.p>
             <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
               <FaYoutube />

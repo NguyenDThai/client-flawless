@@ -61,7 +61,7 @@ const FollowUs = () => {
             className="flex flex-wrap justify-center items-center gap-2"
           >
             <motion.h4 variants={textVariants} className="text-2xl font-light">
-              Follow Us.
+              Theo dõi chúng tôi.
             </motion.h4>
             <motion.a
               href="#"

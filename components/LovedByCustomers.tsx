@@ -40,9 +40,10 @@ const LovedByCustomers = () => {
   return (
     <div className="container mx-auto py-[120px] px-[40px]">
       <div className="flex flex-col items-center justify-center">
-        <h2 className="mb-2 text-[40px]">Most Loved by the Customers</h2>
+        <h2 className="mb-2 text-[40px]">Sản phẩm được yêu thích nhất</h2>
         <p className="text-[#364151] text-[16px]">
-          Meet the favorite—loved by thousands, trusted for flawless results.
+          Sản phẩm được nhiều khách hàng yêu thích, được tin cậy và mang lại kết
+          quả tốt
         </p>
       </div>
       <div className="mt-12 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">

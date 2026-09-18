@@ -55,7 +55,7 @@ const Banner = () => {
         {/* Welcome Text */}
         <motion.div variants={welcomeVariants} className="mb-6">
           <h2 className="text-white text-lg md:text-xl font-light tracking-[0.3em] mb-2 opacity-90">
-            WELCOME TO FLAWLESS STORE
+            CHÀO MỪNG ĐẾN VỚI CỦA HÀNG FLAWLESS
           </h2>
         </motion.div>
 
@@ -67,9 +67,9 @@ const Banner = () => {
           variants={titleVariants}
           className="text-4xl text-left md:text-6xl lg:text-7xl font-semibold text-white mb-8 leading-tight max-w-4xl"
         >
-          The Best Skin
+          SỰ HOÀN HẢO
           <br />
-          Cleanser for You
+          CHO DA CỦA BẠN
         </motion.h1>
 
         {/* Shop Now Button */}

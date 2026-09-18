@@ -67,16 +67,15 @@ const CustomerSay = () => {
               className="w-20 h-1 bg-blue-500 mx-auto mb-4"
             />
             <h2 className="text-[40px] font-light">
-              What Our{" "}
               <motion.span
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
                 className="text-blue-600 font-semibold"
               >
-                Customers
+                Khách hàng
               </motion.span>{" "}
-              Say
+              của chúng tôi nói gì
             </h2>
           </motion.div>
 

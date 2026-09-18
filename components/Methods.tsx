@@ -1,4 +1,4 @@
-/* eslint-disable react/no-unescaped-entities */
+ 
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
@@ -47,10 +47,10 @@ const Methods = () => {
               variants={titleVariants}
               className="text-sm my-3 uppercase"
             >
-              Free Delivery
+              Vận chuyển
             </motion.h6>
             <motion.p variants={descriptionVariants} className="text-[13px]">
-              Fast & free delivery
+              Nhanh & miễn phí vận chuyển
             </motion.p>
           </motion.div>
 
@@ -71,10 +71,10 @@ const Methods = () => {
               variants={titleVariants}
               className="text-sm my-3 uppercase"
             >
-              Easy Payment
+              Thanh toán dễ dàng
             </motion.h6>
             <motion.p variants={descriptionVariants} className="text-[13px]">
-              Multiple payment options
+              Đa dạng phương thức thanh toán
             </motion.p>
           </motion.div>
 
@@ -95,10 +95,10 @@ const Methods = () => {
               variants={titleVariants}
               className="text-sm my-3 uppercase"
             >
-              Track Order
+              Theo dõi đơn hàng
             </motion.h6>
             <motion.p variants={descriptionVariants} className="text-[13px]">
-              Real-time order tracking
+              Theo dõi đơn hàng theo thời gian thực
             </motion.p>
           </motion.div>
 
@@ -119,10 +119,10 @@ const Methods = () => {
               variants={titleVariants}
               className="text-sm my-3 uppercase"
             >
-              Have Questions?
+              Bạn muốn giải đáp?
             </motion.h6>
             <motion.p variants={descriptionVariants} className="text-[13px]">
-              We're here to help
+              Chúng tôi ở đây để giúp bạn
             </motion.p>
           </motion.div>
         </motion.div>
