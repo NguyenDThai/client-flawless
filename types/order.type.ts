@@ -24,6 +24,11 @@ export type OrderItemType = {
 export type OrderType = {
   id: number;
   userId: number;
+  user?: {
+    id: number;
+    name: string;
+    email: string;
+  };
   totalAmount: string | number;
   status: OrderStatus;
   paymentMethod: PaymentMethod;
