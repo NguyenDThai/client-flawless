@@ -6,6 +6,8 @@ import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
+import { FaFacebook } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
 import { toast } from "react-toastify";
 
 const LoginPage = () => {
@@ -13,7 +15,6 @@ const LoginPage = () => {
     email: "",
     password: "",
   });
-  console.log("🚀 ~ LoginPage ~ data:", data);
 
   const { setUser } = useAuth();
   const router = useRouter();
@@ -85,6 +86,21 @@ const LoginPage = () => {
               onChange={handChangeInput}
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
             />
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button className="w-full flex justify-center items-center gap-2 bg-red-500 p-2 rounded-md text-white cursor-pointer">
+              <span>
+                <FcGoogle />
+              </span>
+              Google
+            </button>
+            <button className="w-full flex justify-center items-center gap-2 bg-blue-500 p-2 rounded-md text-white cursor-pointer">
+              <span>
+                <FaFacebook />
+              </span>
+              Facebook
+            </button>
           </div>
 
           <button

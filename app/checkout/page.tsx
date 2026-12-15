@@ -5,15 +5,85 @@ import Header from "@/components/Header";
 import ShowAllDiscountInCheckout from "@/components/modal/ShowAllDiscountInCheckout";
 import ShowDiscountInOrder from "@/components/ShowDiscountInOrder";
 import { useCart } from "@/context/CartContext";
+import api from "@/lib/api";
+import axios from "axios";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { RiCheckboxIndeterminateFill } from "react-icons/ri";
+import { toast } from "react-toastify";
 
 const CheckoutPage = () => {
-  const { cartItem } = useCart();
+  const router = useRouter();
+  const { cartItem, fetchCart } = useCart();
   const [showAllDiscount, setShowAllDiscount] = useState(false);
+
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [shippingAddress, setShippingAddress] = useState("");
+  const [phone, setPhone] = useState("");
+  const [note, setNote] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<"COD" | "ATM">("COD");
+  const [loading, setLoading] = useState(false);
 
   const item = cartItem?.items;
   const shippment = 30000;
+
+  const handleCheckout = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!cartItem?.items || cartItem.items.length === 0) {
+      toast.error("Giỏ hàng của bạn đang trống");
+      return;
+    }
+
+    const receiverName = `${firstName} ${lastName}`.trim();
+    if (!receiverName || !phone.trim() || !shippingAddress.trim()) {
+      toast.error(
+        "Vui lòng nhập đầy đủ họ tên, số điện thoại và địa chỉ nhận hàng",
+      );
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const res = await api.post("/orders/checkout", {
+        receiverName,
+        receiverPhone: phone.trim(),
+        shipppingAddress: shippingAddress.trim(),
+        note: note.trim() || undefined,
+        paymentMethod,
+      });
+
+      await fetchCart();
+      toast.success("Đặt hàng thành công!");
+
+      if (res.data?.paymentUrl) {
+        window.location.href = res.data.paymentUrl;
+        return;
+      }
+
+      router.push("/");
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        if (error.response?.status === 401) {
+          toast.error("Vui lòng đăng nhập để thanh toán");
+          router.push("/login");
+          return;
+        }
+        const data = error.response?.data;
+        const msg =
+          typeof data?.message === "string"
+            ? data.message
+            : "Đặt hàng thất bại, vui lòng kiểm tra lại thông tin";
+        toast.error(msg);
+      } else {
+        toast.error("Có lỗi xảy ra khi thanh toán");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -35,7 +105,7 @@ const CheckoutPage = () => {
 
               {/* form */}
               <div>
-                <form action="" className="flex ">
+                <form onSubmit={handleCheckout} className="flex ">
                   {/* Left col */}
                   <div className="w-[55%] mr-11">
                     <div className="mb-5">
@@ -49,32 +119,74 @@ const CheckoutPage = () => {
                       <div className="w-full flex items-center gap-4 mb-4">
                         {/* Email */}
                         <div className="w-1/2 flex flex-col">
-                          <label htmlFor="">Nhập họ</label>
-                          <input type="text" className="p-3 mt-2 border" />
+                          <label htmlFor="firstName">Nhập họ</label>
+                          <input
+                            id="firstName"
+                            type="text"
+                            required
+                            value={firstName}
+                            onChange={(e) => setFirstName(e.target.value)}
+                            className="p-3 mt-2 border"
+                          />
                         </div>
                         {/* Name */}
                         <div className="w-1/2 flex flex-col">
-                          <label htmlFor="">Nhập tên</label>
-                          <input type="text" className="p-3 mt-2 border" />
+                          <label htmlFor="lastName">Nhập tên</label>
+                          <input
+                            id="lastName"
+                            type="text"
+                            required
+                            value={lastName}
+                            onChange={(e) => setLastName(e.target.value)}
+                            className="p-3 mt-2 border"
+                          />
                         </div>
                       </div>
 
                       <div className="flex flex-col mb-4">
-                        <label htmlFor="">Email</label>
-                        <input type="email" className="p-3 mt-2 border" />
+                        <label htmlFor="email">Email</label>
+                        <input
+                          id="email"
+                          type="email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          className="p-3 mt-2 border"
+                        />
                       </div>
 
                       <div className="flex flex-col mb-4">
-                        <label htmlFor="">Địa chỉ nhận hàng</label>
-                        <input type="text" className="p-3 mt-2 border" />
+                        <label htmlFor="shippingAddress">
+                          Địa chỉ nhận hàng
+                        </label>
+                        <input
+                          id="shippingAddress"
+                          type="text"
+                          required
+                          value={shippingAddress}
+                          onChange={(e) => setShippingAddress(e.target.value)}
+                          className="p-3 mt-2 border"
+                        />
                       </div>
                       <div className="flex flex-col mb-4">
-                        <label htmlFor="">Nhập số điện thoại</label>
-                        <input type="text" className="p-3 mt-2 border" />
+                        <label htmlFor="phone">Nhập số điện thoại</label>
+                        <input
+                          id="phone"
+                          type="text"
+                          required
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value)}
+                          className="p-3 mt-2 border"
+                        />
                       </div>
                       <div className="flex flex-col mb-4">
-                        <label htmlFor="">Ghi chú</label>
-                        <input type="text" className="p-3 mt-2 border" />
+                        <label htmlFor="note">Ghi chú</label>
+                        <input
+                          id="note"
+                          type="text"
+                          value={note}
+                          onChange={(e) => setNote(e.target.value)}
+                          className="p-3 mt-2 border"
+                        />
                       </div>
                     </div>
                   </div>
@@ -114,13 +226,15 @@ const CheckoutPage = () => {
 
                       <div className="flex items-center justify-between">
                         <span>Tổng cộng</span>
-                        <span>{cartItem?.totalAmount.toLocaleString()}</span>
+                        <span>
+                          {(cartItem?.totalAmount ?? 0).toLocaleString()}
+                        </span>
                       </div>
                       <div className="border border-[#dddddd] my-3.5"></div>
                       <div className="flex items-center justify-between">
                         <span>Giảm giá: </span>
                         <span>
-                          -{cartItem?.discountAmount.toLocaleString() || 0}
+                          -{(cartItem?.discountAmount ?? 0).toLocaleString()}
                         </span>
                       </div>
                       <div className="border border-[#dddddd] my-3.5"></div>
@@ -152,25 +266,40 @@ const CheckoutPage = () => {
                     </button> */}
 
                     <div className="border border-black"></div>
-                    <div className="py-4 px-5 bg-[#f7f6f7] mb-8">
-                      <div className="flex justify-between gap-4">
-                        <RiCheckboxIndeterminateFill
-                          size={20}
-                          className="shrink-0"
+                    <div className="py-4 px-5 bg-[#f7f6f7] mb-8 space-y-3">
+                      <label className="flex items-center gap-3 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          value="COD"
+                          checked={paymentMethod === "COD"}
+                          onChange={() => setPaymentMethod("COD")}
                         />
-                        <p className="text-[#515151] leading-8">
-                          Sorry, it seems that there are no available payment
-                          methods. Please contact us if you require assistance
-                          or wish to make alternate arrangements.
-                        </p>
-                      </div>
+                        <span className="text-[#364151] font-medium">
+                          Thanh toán khi nhận hàng (COD)
+                        </span>
+                      </label>
+
+                      <label className="flex items-center gap-3 cursor-pointer">
+                        <input
+                          type="radio"
+                          name="paymentMethod"
+                          value="ATM"
+                          checked={paymentMethod === "ATM"}
+                          onChange={() => setPaymentMethod("ATM")}
+                        />
+                        <span className="text-[#364151] font-medium">
+                          Chuyển khoản / Thẻ ATM
+                        </span>
+                      </label>
                     </div>
 
                     <button
                       type="submit"
-                      className="w-full py-4 px-7 bg-blue-600 text-white uppercase font-medium rounded-md mb-8 border border-transparent hover:border-blue-600 hover:bg-white hover:text-blue-600 cursor-pointer transition-all duration-300"
+                      disabled={loading}
+                      className="w-full py-4 px-7 bg-blue-600 text-white uppercase font-medium rounded-md mb-8 border border-transparent hover:border-blue-600 hover:bg-white hover:text-blue-600 cursor-pointer transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      Thanh Toán
+                      {loading ? "Đang xử lý..." : "Thanh Toán"}
                     </button>
                   </div>
                 </form>
