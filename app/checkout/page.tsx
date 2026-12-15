@@ -58,12 +58,7 @@ const CheckoutPage = () => {
       await fetchCart();
       toast.success("Đặt hàng thành công!");
 
-      if (res.data?.paymentUrl) {
-        window.location.href = res.data.paymentUrl;
-        return;
-      }
-
-      router.push("/");
+      router.push("/order-detail");
     } catch (error) {
       if (axios.isAxiosError(error)) {
         if (error.response?.status === 401) {
@@ -232,23 +227,9 @@ const CheckoutPage = () => {
                       </div>
                       <div className="border border-[#dddddd] my-3.5"></div>
                       <div className="flex items-center justify-between">
-                        <span>Giảm giá: </span>
-                        <span>
-                          -{(cartItem?.discountAmount ?? 0).toLocaleString()}
-                        </span>
-                      </div>
-                      <div className="border border-[#dddddd] my-3.5"></div>
-                      <div className="flex items-center justify-between">
-                        <span>Vận chuyển</span>
-                        <span>+{shippment.toLocaleString()}</span>
-                      </div>
-                      <div className="border border-[#dddddd] my-3.5"></div>
-                      <div className="flex items-center justify-between">
                         <span>Tổng đơn hàng</span>
                         <span>
-                          {(
-                            (cartItem?.finalAmount ?? 0) + shippment
-                          ).toLocaleString()}
+                          {(cartItem?.finalAmount ?? 0).toLocaleString()}
                         </span>
                       </div>
                       <div className="border border-[#dddddd] my-3.5"></div>
@@ -277,19 +258,6 @@ const CheckoutPage = () => {
                         />
                         <span className="text-[#364151] font-medium">
                           Thanh toán khi nhận hàng (COD)
-                        </span>
-                      </label>
-
-                      <label className="flex items-center gap-3 cursor-pointer">
-                        <input
-                          type="radio"
-                          name="paymentMethod"
-                          value="ATM"
-                          checked={paymentMethod === "ATM"}
-                          onChange={() => setPaymentMethod("ATM")}
-                        />
-                        <span className="text-[#364151] font-medium">
-                          Chuyển khoản / Thẻ ATM
                         </span>
                       </label>
                     </div>

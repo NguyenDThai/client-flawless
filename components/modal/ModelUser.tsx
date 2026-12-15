@@ -2,7 +2,9 @@
 
 import { useAuth } from "@/context/AuthContext";
 import api from "@/lib/api";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { MdShoppingCart } from "react-icons/md";
 import { toast } from "react-toastify";
 
 const ModelUser = () => {
@@ -99,6 +101,15 @@ const ModelUser = () => {
               </svg>
               <span>Hồ sơ cá nhân</span>
             </button>
+
+            {/* Checkout owner */}
+
+            <Link href={"/order-detail"}>
+              <button className="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg transition-all duration-200 font-medium">
+                <MdShoppingCart size={20} />
+                <span>Đơn hàng của tôi</span>
+              </button>
+            </Link>
 
             {/* Logout button - highlight */}
             <button
