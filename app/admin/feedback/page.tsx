@@ -31,8 +31,8 @@ const FeedBackPage = () => {
   }, []);
 
   return (
-    <div className="relative overflow-hidden py-6">
-      <div className="flex gap-4 overflow-x-auto pb-4 px-6 snap-x snap-mandatory scrollbar-thin scrollbar-thumb-gray-300">
+    <div className="container relative py-6">
+      <div className="flex gap-4 flex-wrap justify-between pb-4 px-6 snap-x snap-mandatory scrollbar-thin scrollbar-thumb-gray-300">
         {data.map((d) => (
           <div
             key={d.id}

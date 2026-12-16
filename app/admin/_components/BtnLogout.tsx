@@ -35,7 +35,7 @@ const BtnLogout = ({ isCollapsed }: { isCollapsed: boolean }) => {
         <span className={`${isCollapsed ? "" : "mr-3"}`}>
           <FaSignOutAlt />
         </span>
-        {!isCollapsed && <span>Logout</span>}
+        {!isCollapsed && <span>Đăng xuất</span>}
       </button>
     </div>
   );
