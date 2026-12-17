@@ -1,6 +1,7 @@
 import BtnLogout from "@/app/admin/_components/BtnLogout";
 import { AllUser } from "@/types/user.type";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { BiSolidDiscount } from "react-icons/bi";
 import {
@@ -18,7 +19,7 @@ import { VscFeedback } from "react-icons/vsc";
 
 const AdminSideBar = ({ user }: { user: AllUser }) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [activeItem, setActiveItem] = useState("dashboard");
+  const pathname = usePathname();
 
   const menuItems = [
     {
@@ -133,23 +134,31 @@ const AdminSideBar = ({ user }: { user: AllUser }) => {
 
         {/* Navigation Menu */}
         <nav className="p-4 space-y-2">
-          {menuItems.map((item) => (
-            <Link href={item.href} key={item.id}>
-              <button
-                onClick={() => setActiveItem(item.id)}
-                className={`w-full flex items-center rounded-lg px-4 py-3 transition-all duration-200 ${
-                  activeItem === item.id
-                    ? "bg-blue-600 text-white shadow-lg"
-                    : "hover:bg-gray-700 text-gray-300"
-                } ${isCollapsed ? "justify-center" : "justify-start"}`}
-              >
-                <span className={`${isCollapsed ? "" : "mr-3"}`}>
-                  {item.icon}
-                </span>
-                {!isCollapsed && <span>{item.label}</span>}
-              </button>
-            </Link>
-          ))}
+          {menuItems.map((item) => {
+            const isActive =
+              item.href === "/admin"
+                ? pathname === "/admin"
+                : pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`);
+
+            return (
+              <Link href={item.href} key={item.id}>
+                <button
+                  type="button"
+                  className={`w-full flex items-center rounded-lg px-4 py-3 transition-all duration-200 cursor-pointer ${
+                    isActive
+                      ? "bg-blue-600 text-white shadow-lg"
+                      : "hover:bg-gray-700 text-gray-300"
+                  } ${isCollapsed ? "justify-center" : "justify-start"}`}
+                >
+                  <span className={`${isCollapsed ? "" : "mr-3"}`}>
+                    {item.icon}
+                  </span>
+                  {!isCollapsed && <span>{item.label}</span>}
+                </button>
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Logout Button */}
