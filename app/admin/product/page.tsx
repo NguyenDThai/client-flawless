@@ -7,6 +7,9 @@ import CreateProduct from "@/app/admin/_components/modal/CreateProduct";
 import { toVND } from "@/lib/formatToVnd";
 import Image from "next/image";
 import UpdateProduct from "@/app/admin/_components/modal/UpdateProduct";
+import { FaTrash } from "react-icons/fa";
+import { toast } from "react-toastify";
+import axios from "axios";
 
 const ProductManagementPage = () => {
   const [showCreateProduct, setShowCreateProduct] = useState(false);
@@ -32,6 +35,27 @@ const ProductManagementPage = () => {
   const endIndex = startIndex + pageSize;
 
   const productInPage = products.slice(startIndex, endIndex);
+
+  const handleDelete = async (id: number, name: string) => {
+    const confirmed = window.confirm(
+      `Bạn có chắc chắn muốn xóa sản phẩm "${name}" không?`,
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await api.delete(`/product/${id}`);
+      toast.success("Xóa sản phẩm thành công");
+
+      setProducts((prev) => prev.filter((item) => item.id !== id));
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        toast.error(error.response?.data?.message || "Xóa sản phẩm thất bại");
+      } else {
+        toast.error("Có lỗi xảy ra khi xóa sản phẩm");
+      }
+    }
+  };
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -131,27 +155,6 @@ const ProductManagementPage = () => {
 
                   {/* Nút hành động */}
                   <div className="flex gap-2">
-                    <button className="p-2 text-gray-400 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-colors">
-                      <svg
-                        className="w-5 h-5"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                        />
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                        />
-                      </svg>
-                    </button>
                     <button
                       onClick={() => handleEdit(product.id)}
                       className="p-2 text-gray-400 hover:text-green-500 hover:bg-green-50 rounded-lg transition-colors"
@@ -169,6 +172,12 @@ const ProductManagementPage = () => {
                           d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
                         />
                       </svg>
+                    </button>
+                    <button
+                      onClick={() => handleDelete(product.id, product.name)}
+                      className="p-2 text-gray-400 cursor-pointer hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                    >
+                      <FaTrash />
                     </button>
                   </div>
                 </div>
